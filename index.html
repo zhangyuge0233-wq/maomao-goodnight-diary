@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>毛毛的晚安日记</title>
+    <link rel="stylesheet" href="css/menu.css" />
+  </head>
+  <body>
+    <main class="menu-scene" aria-label="游戏主菜单">
+      <div class="sequence-background" aria-hidden="true">
+        <img id="menuBgFrameA" class="bg-frame is-visible" alt="" />
+        <img id="menuBgFrameB" class="bg-frame" alt="" />
+      </div>
+
+      <img class="story-scene-image" alt="分镜画面" />
+      <img class="story-scene-image" alt="分镜画面" />
+      <img id="storyScenePoster" class="story-scene-poster" alt="" aria-hidden="true" />
+
+      <div class="watercolor-fallback" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="window-glow"></div>
+        <div class="desk"></div>
+      </div>
+
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <button id="musicToggle" class="music-toggle is-on" type="button" aria-label="关闭音乐" aria-pressed="true">
+        <img id="musicToggleImage" src="assets/ui/music-on.png" alt="" />
+      </button>
+
+      <section id="storyUi" class="story-ui" aria-hidden="true">
+        <button class="story-diary-top story-action-button" data-story-image="diary" type="button">
+          <img class="story-button-image" alt="" />
+          <span class="story-button-text">日记</span>
+        </button>
+        <button class="story-settings-top story-action-button" data-story-image="settings" data-story-settings type="button">
+          <img class="story-button-image" alt="" />
+          <span class="story-button-text">设置</span>
+        </button>
+        <div id="storySettingsMenu" class="story-settings-menu" aria-hidden="true">
+          <button class="story-settings-menu-button" data-story-setting-action="music" type="button">
+            <img class="story-settings-menu-image" alt="" />
+            <span class="story-settings-menu-text">音乐 开</span>
+          </button>
+        </div>
+
+        <div class="status-bar" aria-label="角色状态">
+          <div class="speaker-portrait" aria-hidden="true">
+            <img id="speakerPortraitImage" src="assets/ui/title-logo.png" alt="" />
+            <div class="speaker-name">
+              <img id="speakerNameImage" class="speaker-name-image" alt="" />
+              <span class="speaker-name-text">橘橘</span>
+            </div>
+          </div>
+          <div class="status-item" data-status="stamina">
+            <img class="status-panel-image" alt="" />
+            <img class="status-icon-image" alt="" />
+            <span class="status-label">体力</span>
+            <span class="status-value">80/100</span>
+            <span class="status-meter" aria-hidden="true">
+              <span class="status-meter-fill"></span>
+            </span>
+          </div>
+          <div class="status-item" data-status="money">
+            <img class="status-panel-image" alt="" />
+            <img class="status-icon-image" alt="" />
+            <span class="status-label">金钱</span>
+            <span class="status-value">1200</span>
+            <span class="status-meter" aria-hidden="true">
+              <span class="status-meter-fill"></span>
+            </span>
+          </div>
+          <div class="status-item" data-status="mood">
+            <img class="status-panel-image" alt="" />
+            <img class="status-icon-image" alt="" />
+            <span class="status-label">心情</span>
+            <span class="status-value">75/100</span>
+            <span class="status-meter" aria-hidden="true">
+              <span class="status-meter-fill"></span>
+            </span>
+          </div>
+          <div class="status-item" data-status="inspiration">
+            <img class="status-panel-image" alt="" />
+            <img class="status-icon-image" alt="" />
+            <span class="status-label">灵感</span>
+            <span class="status-value">60/100</span>
+            <span class="status-meter" aria-hidden="true">
+              <span class="status-meter-fill"></span>
+            </span>
+          </div>
+        </div>
+
+        <article class="dialogue-box" aria-label="对话">
+          <img id="dialogueBoxImage" class="dialogue-box-image" alt="" />
+          <p id="dialogueText" class="dialogue-text">
+            七点闹钟狂响，毛毛熬夜改稿困得不想起，梦里都在调界面圆角，又弹出八点开会的通知，暖被窝和工作让她纠结要不要起身。
+          </p>
+
+          <div class="choice-panel" aria-label="选项">
+            <button class="choice-button" data-choice="a" data-story-image="choiceA" type="button">
+              <img class="story-button-image" alt="" />
+              <span class="story-button-text">再睡五分钟</span>
+            </button>
+            <button class="choice-button" data-choice="b" data-story-image="choiceB" type="button">
+              <img class="story-button-image" alt="" />
+              <span class="story-button-text">翻开日记</span>
+            </button>
+          </div>
+        </article>
+
+        <section id="choiceResultPanel" class="choice-result-panel" aria-hidden="true">
+          <article class="choice-result-card" aria-label="选择结果">
+            <img id="choiceResultPanelImage" class="choice-result-panel-image" alt="" />
+            <img id="choiceResultIllustration" class="choice-result-illustration" alt="" />
+            <p id="choiceResultText" class="choice-result-text"></p>
+            <div id="choiceResultStats" class="choice-result-stats" aria-label="状态变化"></div>
+            <button id="choiceResultConfirm" class="choice-result-confirm" type="button">
+              <img id="choiceResultConfirmImage" class="choice-result-confirm-image" alt="" />
+              <span class="choice-result-confirm-text">确定</span>
+            </button>
+          </article>
+        </section>
+      </section>
+
+      <section id="narrationUi" class="narration-ui" aria-hidden="true">
+        <article class="narration-box" aria-label="旁白">
+          <img id="narrationBoxImage" class="narration-box-image" alt="" />
+          <p id="narrationText" class="narration-text"></p>
+        </article>
+      </section>
+
+      <section id="endingScene" class="ending-scene" aria-hidden="true">
+        <img id="endingImage" class="ending-image" alt="" />
+        <div class="ending-caption">
+          <p id="endingText" class="ending-text"></p>
+          <button id="endingRestart" class="ending-restart" type="button">
+            <img id="endingRestartImage" class="ending-restart-image" alt="" />
+            <span class="ending-restart-text">重新开始</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="menu-content">
+        <!-- 1. 在这里修改游戏标题，也可以同步修改 js/menu.js 里的 MENU_CONFIG.title -->
+        <h1 id="gameTitle" class="game-title">
+          <img id="gameTitleImage" class="title-image" alt="毛毛的晚安日记" />
+          <span class="title-text">毛毛的晚安日记</span>
+        </h1>
+
+        <nav class="menu-buttons" aria-label="主菜单按钮">
+          <!-- 3. 在这里修改按钮文字；如果想统一配置，也可以改 js/menu.js 里的 MENU_CONFIG.buttons -->
+          <button class="paper-button tape tape-left" data-action="start" type="button">
+            <img class="button-image" alt="" />
+            <span class="button-text">开始游戏</span>
+          </button>
+          <button class="paper-button clip" data-action="settings" type="button">
+            <img class="button-image" alt="" />
+            <span class="button-text">设置</span>
+          </button>
+          <button class="paper-button tape tape-right" data-action="exit" type="button">
+            <img class="button-image" alt="" />
+            <span class="button-text">退出游戏</span>
+          </button>
+        </nav>
+      </section>
+
+      <aside id="settingsPanel" class="settings-panel" aria-hidden="true">
+        <div class="settings-paper">
+          <button id="closeSettings" class="icon-button" type="button" aria-label="关闭设置">
+            ×
+          </button>
+          <h2>设置</h2>
+          <label class="setting-row">
+            <span>背景动画</span>
+            <input id="animationToggle" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>温暖灯光</span>
+            <input id="warmLightToggle" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>背景音乐</span>
+            <input id="musicSettingToggle" type="checkbox" checked />
+          </label>
+        </div>
+      </aside>
+
+      <aside id="diaryPanel" class="diary-panel" aria-hidden="true">
+        <div class="diary-popup-wrap">
+          <img id="diaryPopupImage" class="diary-popup-image" alt="日记" />
+          <button id="closeDiary" class="diary-close" type="button" aria-label="关闭日记">
+            <img id="diaryCloseImage" class="diary-close-image" alt="" />
+            <span class="diary-close-text">×</span>
+          </button>
+        </div>
+      </aside>
+
+      <aside id="exitPhotoPanel" class="exit-photo-panel" aria-hidden="true">
+        <button id="exitPhotoButton" class="exit-photo-button" type="button" aria-label="回到游戏">
+          <img id="exitPhotoImage" class="exit-photo-image" alt="退出游戏照片" />
+        </button>
+      </aside>
+
+      <div id="exitMessage" class="exit-message" role="status" aria-live="polite"></div>
+
+      <!-- 背景音乐放这里：assets/audio/Moonlit Window Song.mp3，会循环播放 -->
+      <audio
+        id="menuBgm"
+        src="assets/audio/Moonlit Window Song.mp3?v=20260629-2153"
+        loop
+        autoplay
+        preload="auto"
+      ></audio>
+
+      <!-- 分镜4闹铃音效放这里：assets/audio/alarm-clock.mp3，进入分镜4时循环播放 -->
+      <audio id="alarmSfx" src="assets/audio/alarm-clock.mp3?v=20260701-1250" loop preload="auto"></audio>
+
+      <!-- 场景2背景音乐放这里：assets/audio/scene-2-bgm.mp3，会循环播放 -->
+      <audio id="scene2Bgm" src="assets/audio/scene-2-bgm.mp3?v=20260701-1312" loop preload="auto"></audio>
+
+      <!-- 场景3背景音乐放这里：assets/audio/scene-3-bgm.mp3，会循环播放 -->
+      <audio id="scene3Bgm" src="assets/audio/scene-3-bgm.mp3?v=20260701-1755" loop preload="auto"></audio>
+
+      <!-- 结局背景音乐放这里：assets/audio/ending-bgm.mp3，两个结局都会循环播放这一首 -->
+      <audio id="endingBgm" src="assets/audio/ending-bgm.mp3?v=20260701-1843" loop preload="auto"></audio>
+    </main>
+
+    <script src="js/menu.js"></script>
+  </body>
+</html>

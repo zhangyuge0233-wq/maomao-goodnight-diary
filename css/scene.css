@@ -1,0 +1,47 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #172f54;
+}
+
+.scene-canvas {
+  position: relative;
+  width: min(100vw, 75svh);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #101f36;
+  box-shadow: 0 0 3rem rgba(8, 14, 24, 0.42);
+  animation: sceneFadeIn 700ms ease both;
+}
+
+.scene-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes sceneFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
